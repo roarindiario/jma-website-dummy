@@ -1,0 +1,15 @@
+// Update these business details before publishing or submitting for payment gateway verification.
+const BUSINESS = {
+  legalName: 'Jungle Meet Adventures (OPC) Private Limited',
+  tradeName: 'Jungle Meet Adventures',
+  phone: '8825788197 / 7601881994',
+  email: 'junglemeetadventures@gmail.com',
+  address: 'No. 2371/1, Panchakarai Road, Tiruvanaikoil, Srirangam, Tiruchirappalli, Tamil Nadu – 620005, India',
+  gstin: '33AAHCJ6051C1ZY',
+  cin: 'U52291TN2026OPC197751'
+};
+const header = `
+<div class="top"><div class="wrap"><span>Curated journeys across India</span><span>Speak to our travel team: ${BUSINESS.phone}</span></div></div>
+<header><div class="wrap nav"><a class="brand" href="index.html"><img class="brand-logo" src="logo.png" alt="Jungle Meet Adventures logo"><span>JUNGLE MEET ADVENTURES<small>TRAVEL • EXPLORE • EXPERIENCE</small></span></a><nav class="links"><a href="index.html">Home</a><a href="packages.html">Packages</a><a href="about.html">About</a><a href="contact.html">Contact</a></nav><a class="btn" href="contact.html">Plan your trip</a></div></header>`;
+const footer = `<footer class="footer"><div class="wrap"><div class="footgrid"><div><div class="brand" style="color:white"><img class="brand-logo" src="logo.png" alt="Jungle Meet Adventures logo"><span>JUNGLE MEET ADVENTURES<small style="color:#c2d1c7">TRAVEL • EXPLORE • EXPERIENCE</small></span></div><p>Thoughtfully planned holidays and memorable travel experiences across India. Tell us where you want to go; our team will help plan the journey.</p><p><a href="mailto:${BUSINESS.email}">${BUSINESS.email}</a></p></div><div><h4>Explore</h4><a href="packages.html">Tour packages</a><a href="about.html">About us</a><a href="contact.html">Contact us</a></div><div><h4>Customer information</h4><a href="privacy.html">Privacy policy</a><a href="terms.html">Terms & conditions</a><a href="refund.html">Cancellation & refund</a></div></div><div class="copyright">© ${new Date().getFullYear()} ${BUSINESS.legalName}. All rights reserved.<br><span>GSTIN: ${BUSINESS.gstin} &nbsp; | &nbsp; CIN: ${BUSINESS.cin}</span><br><span>Registered Office: ${BUSINESS.address}</span></div></div></footer>`;
+document.addEventListener('DOMContentLoaded',()=>{document.querySelectorAll('[data-header]').forEach(e=>e.innerHTML=header);document.querySelectorAll('[data-footer]').forEach(e=>e.innerHTML=footer);document.querySelectorAll('[data-business]').forEach(e=>{const k=e.dataset.business;if(BUSINESS[k])e.textContent=BUSINESS[k]});const form=document.querySelector('#contact-form');if(form)form.addEventListener('submit',e=>{e.preventDefault();const name=form.name.value.trim(),email=form.email.value.trim(),message=form.message.value.trim();const subject=encodeURIComponent('Travel enquiry from '+name);const body=encodeURIComponent(`Name: ${name}\nEmail: ${email}\nPhone: ${form.phone.value}\nTravel details: ${message}`);if(BUSINESS.email.startsWith('[')){alert('Please add your official business email in site.js before using this form.');return;}location.href=`mailto:${BUSINESS.email}?subject=${subject}&body=${body}`;});});
